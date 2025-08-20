@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dino Game</title>
+    <style>
+      * { padding:0; margin:0; }
+      body {
+        display:flex; align-items:center; justify-content:center; flex-direction:column; height:100vh;
+        user-select:none; touch-action:none; -webkit-tap-highlight-color: transparent;
+      }
+      canvas { border:0.1px solid grey; }
+      a { color: rgb(161,157,157); }
+      .links { margin-bottom:20px; font-weight:normal; font-size:1.2em; }
+      .separator { color: grey; }
+
+      /* Map-style question modal */
+      .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.35); z-index:10; }
+      .modal.show { display:flex; }
+      .map {
+        max-width:min(820px,92vw); width:100%; background:#f5e6c5; color:#3a2f22;
+        border:2px solid #d9c79a; border-radius:16px; padding:16px 18px;
+        box-shadow:0 30px 80px rgba(0,0,0,.35), inset 0 0 120px rgba(132,94,32,.15);
+        font-family: Georgia, serif;
+      }
+      .map h3 { margin:0 0 6px; }
+      .opts { display:grid; gap:10px; margin-top:10px; }
+      .opt { padding:10px 12px; border:1px dashed #b48a48; border-radius:10px; background:#fff6; cursor:pointer; }
+      .opt:hover { background:#fff9; }
+      .result { margin-top:10px; font-weight:bold; }
+      .ok{ color:#2e7d32 } .bad{ color:#b00020 }
+      .actions { margin-top:10px; display:flex; justify-content:flex-end; gap:8px; }
+      .btn { appearance:none; padding:8px 12px; border-radius:10px; border:1px solid #7a5; background:#fff; cursor:pointer; font-weight:700; }
+    </style>
+    <script src="index.js" defer type="module"></script>
+  </head>
+  <body>
+    <div class="links">
+      <a href="https://github.com/CodingWith-Adam/dino-game">GitHub Repository</a>
+      &nbsp;&nbsp;<span class="separator">|</span>&nbsp;&nbsp;
+      <a href="https://youtu.be/ooru4pyEv1I">YouTube Tutorial</a>
+    </div>
+    <canvas id="game"></canvas>
+
+    <!-- Question UI -->
+    <div id="qModal" class="modal" aria-modal="true">
+      <div class="map">
+        <h3>Old Map — A Pirate's Query</h3>
+        <div id="qText"></div>
+        <div id="qOpts" class="opts"></div>
+        <div id="qResult" class="result"></div>
+        <div class="actions">
+          <button id="qNext" class="btn" style="display:none">Sail on →</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
